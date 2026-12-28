@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffaf4" />
+    <meta name="description" content="Find affordable, easy meals with what’s already in your fridge." />
+    <link rel="icon" href="data:," />
+    <title>FridgeChef — Student Meal Finder</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FridgeChef home">
+        <span class="brand-mark" aria-hidden="true">🥑</span>
+        <span>fridge<span class="brand-accent">chef</span><small>STUDENT MEAL FINDER</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="budget-note"><span aria-hidden="true">✦</span> Good food, tiny budget</span>
+        <button class="saved-shortcut" id="saved-toggle" type="button" aria-pressed="false">
+          <span aria-hidden="true">♡</span> Saved <span id="saved-count" class="saved-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR FRIDGE IS FULL OF POSSIBILITIES</div>
+          <h1 id="hero-title">A little hungry?<br /><span>Let’s make something.</span></h1>
+          <p>Pick what you’ve got. We’ll find you something delicious, quick, and kind to your student loan.</p>
+          <button id="surprise-button" class="surprise-button" type="button">
+            <span aria-hidden="true">✦</span> Surprise me!
+            <span class="surprise-sparkle" aria-hidden="true">✦</span>
+          </button>
+          <div class="hero-footnote"><span aria-hidden="true">↳</span> A good meal is closer than you think</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <span class="art-leaf leaf-one">✦</span>
+          <span class="art-leaf leaf-two">✿</span>
+          <div class="art-plate"><span>🍝</span></div>
+          <span class="art-tomato">🍅</span>
+          <span class="art-herb">🌿</span>
+          <span class="art-scribble">yum!</span>
+          <div class="art-caption">made with<br />what you have</div>
+        </div>
+      </section>
+
+      <section class="finder" aria-label="Find recipes">
+        <aside class="filters-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step-label">STEP 01</span>
+              <h2>What’s in your fridge?</h2>
+            </div>
+            <button id="clear-ingredients" class="text-button" type="button">Clear</button>
+          </div>
+          <p class="panel-intro">Tap everything you have. More ingredients = better matches!</p>
+          <div id="ingredient-list" class="ingredient-list" aria-label="Choose ingredients"></div>
+
+          <div class="filter-divider"></div>
+          <div class="filter-block">
+            <div class="filter-title-row">
+              <div>
+                <span class="step-label">STEP 02</span>
+                <h3>How much time?</h3>
+              </div>
+              <span id="time-label" class="time-label">Any time</span>
+            </div>
+            <div class="segmented-control" id="time-options" role="group" aria-label="Maximum cooking time">
+              <button type="button" data-time="10" aria-pressed="false">10 min</button>
+              <button type="button" data-time="20" aria-pressed="false">20 min</button>
+              <button type="button" data-time="30" aria-pressed="false">30+</button>
+            </div>
+          </div>
+
+          <div class="filter-block diet-block">
+            <div>
+              <span class="step-label">STEP 03</span>
+              <h3>Any preferences?</h3>
+            </div>
+            <div class="diet-options" id="diet-options" role="group" aria-label="Dietary preference">
+              <button type="button" data-diet="all" aria-pressed="true">🥗 &nbsp;All</button>
+              <button type="button" data-diet="vegetarian" aria-pressed="false">🌱 &nbsp;Vegetarian</button>
+              <button type="button" data-diet="protein" aria-pressed="false">💪 &nbsp;High protein</button>
+            </div>
+          </div>
+
+          <div class="student-tip">
+            <span class="tip-icon" aria-hidden="true">💡</span>
+            <p><strong>Student tip</strong><br />A splash of pasta water makes any sauce extra silky. You’re welcome!</p>
+          </div>
+        </aside>
+
+        <section class="results" aria-labelledby="results-title">
+          <div class="results-header">
+            <div>
+              <span class="step-label">YOUR NEXT DELICIOUS MEAL</span>
+              <h2 id="results-title">Recipes for you <span aria-hidden="true">✨</span></h2>
+              <p id="results-summary" class="results-summary" aria-live="polite"></p>
+            </div>
+            <label class="sort-control">Sort by
+              <select id="sort-select" aria-label="Sort recipes">
+                <option value="match">Best match</option>
+                <option value="time">Quickest</option>
+                <option value="cost">Lowest cost</option>
+              </select>
+            </label>
+          </div>
+          <div id="recipe-grid" class="recipe-grid"></div>
+          <div id="empty-state" class="empty-state" hidden>
+            <span aria-hidden="true">🥣</span>
+            <h3>No recipes just yet</h3>
+            <p>Try changing a filter or selecting a few more ingredients.</p>
+            <button id="reset-filters" class="outline-button" type="button">Reset filters</button>
+          </div>
+          <p class="disclaimer">Prices and nutrition are estimates per serving. A pinch of salt, a little love, always included. 🧂</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="footer-brand" href="#">🥑 fridgechef</a>
+      <span>Good food doesn’t have to cost a lot.</span>
+      <span class="footer-heart">Made for hungry students <span aria-hidden="true">♥</span></span>
+    </footer>
+
+    <div id="recipe-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" type="button" aria-label="Close recipe">×</button>
+        <div id="modal-content"></div>
+      </section>
+    </div>
+  </body>
+</html>
